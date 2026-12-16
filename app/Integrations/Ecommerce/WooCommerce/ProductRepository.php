@@ -299,6 +299,9 @@ class ProductRepository {
         if ( in_array( "on_sale", $fields ) ) {
             $dto->set_on_sale( $product->is_on_sale() );
         }
+        if ( in_array( "price_summary", $fields ) && $product->is_type( "variable" ) ) {
+            $dto->set_price_summary( VariablePriceSummary::from_product( $product ) );
+        }
         if ( in_array( "average_rating", $fields ) ) {
             $dto->set_average_rating( (float) $product->get_average_rating() );
         }

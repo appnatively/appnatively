@@ -29,6 +29,8 @@ class ProductDTO extends DTO {
 
     private string $compare_at_price;
 
+    private ?array $price_summary = null;
+
     private string $currency;
 
     private bool $on_sale;
@@ -238,6 +240,15 @@ class ProductDTO extends DTO {
      */
     public function set_compare_at_price( string $compare_at_price ): self {
         $this->compare_at_price = $compare_at_price;
+        return $this;
+    }
+
+    public function get_price_summary(): ?array {
+        return $this->price_summary;
+    }
+
+    public function set_price_summary( ?array $price_summary ): self {
+        $this->price_summary = $price_summary;
         return $this;
     }
 

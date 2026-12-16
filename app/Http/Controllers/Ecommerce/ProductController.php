@@ -29,6 +29,7 @@ class ProductController extends Controller {
         "sku",
         "price",
         "compare_at_price",
+        "price_summary",
         "on_sale",
         "status",
         "stock_status",
