@@ -296,11 +296,13 @@ class ProductRepository {
         if ( in_array( "compare_at_price", $fields ) ) {
             $dto->set_compare_at_price( (string) $product->get_regular_price() );
         }
+        $on_sale = null;
         if ( in_array( "on_sale", $fields ) ) {
-            $dto->set_on_sale( $product->is_on_sale() );
+            $on_sale = $product->is_on_sale();
+            $dto->set_on_sale( $on_sale );
         }
         if ( in_array( "price_summary", $fields ) && $product->is_type( "variable" ) ) {
-            $dto->set_price_summary( VariablePriceSummary::from_product( $product ) );
+            $dto->set_price_summary( VariablePriceSummary::from_product( $product, $on_sale ) );
         }
         if ( in_array( "average_rating", $fields ) ) {
             $dto->set_average_rating( (float) $product->get_average_rating() );
