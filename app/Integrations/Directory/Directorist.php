@@ -795,11 +795,32 @@ class Directorist extends Provider
      * @return array
      */
     private function get_listing_pricing( int $listing_id ): array {
-        return [
+        $pricing = [
             "price"       => $this->clean_listing_value( get_post_meta( $listing_id, "_price", true ) ),
             "price_type"  => $this->clean_listing_value( get_post_meta( $listing_id, "_atbd_listing_pricing", true ) ),
             "price_range" => $this->clean_listing_value( get_post_meta( $listing_id, "_price_range", true ) )
         ];
+
+        $display = "";
+        if ( "range" === Helper::pricing_type( $listing_id ) ) {
+            $levels = [
+                "skimming"       => [__( "Ultra High (%s)", "directorist" ), 4],
+                "moderate"       => [__( "Moderate (%s)", "directorist" ), 3],
+                "economy"        => [__( "Economy (%s)", "directorist" ), 2],
+                "bellow_economy" => [__( "Cheap (%s)", "directorist" ), 1]
+            ];
+            if ( isset( $levels[$pricing["price_range"]] ) ) {
+                [$label, $count] = $levels[$pricing["price_range"]];
+                $symbol  = atbdp_currency_symbol( directorist_get_currency() );
+                $display = sprintf( $label, str_repeat( $symbol, $count ) );
+            }
+        } elseif ( "" !== $pricing["price"] ) {
+            $display = Helper::formatted_price( $pricing["price"] );
+        }
+
+        // The app renders text, not Directorist's HTML templates or currency entities.
+        $pricing["display"] = wp_strip_all_tags( html_entity_decode( $display, ENT_QUOTES | ENT_HTML5, "UTF-8" ) );
+        return $pricing;
     }
 
     /**
